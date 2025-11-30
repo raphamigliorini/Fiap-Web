@@ -1,0 +1,31 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FiapWebAluno.Tests", "FiapWebAluno.Tests\FiapWebAluno.Tests.csproj", "{0D5F5A10-7E4B-2420-D79F-4E44BF02B747}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FiapWebAluno", "FiapWebAluno\FiapWebAluno.csproj", "{21CD0589-FBD9-8C6C-7E2E-7ABCB6F085B4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0D5F5A10-7E4B-2420-D79F-4E44BF02B747}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0D5F5A10-7E4B-2420-D79F-4E44BF02B747}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0D5F5A10-7E4B-2420-D79F-4E44BF02B747}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0D5F5A10-7E4B-2420-D79F-4E44BF02B747}.Release|Any CPU.Build.0 = Release|Any CPU
+		{21CD0589-FBD9-8C6C-7E2E-7ABCB6F085B4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{21CD0589-FBD9-8C6C-7E2E-7ABCB6F085B4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{21CD0589-FBD9-8C6C-7E2E-7ABCB6F085B4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{21CD0589-FBD9-8C6C-7E2E-7ABCB6F085B4}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C7C2956C-4C2D-4345-B3A6-077B2B4ABDF1}
+	EndGlobalSection
+EndGlobal
+
