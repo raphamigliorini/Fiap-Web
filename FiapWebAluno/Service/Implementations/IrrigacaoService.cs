@@ -1,4 +1,4 @@
-﻿using Fiap.Web.Alunos.Data.Contexts;
+﻿using FiapWebAluno.Data.Contexts;
 using FiapWebAluno.Models;
 using FiapWebAluno.Service.Interface;
 using FiapWebAluno.Views.Common;

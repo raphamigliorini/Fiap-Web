@@ -12,6 +12,6 @@ namespace FiapWebAluno.Views.Irrigacao
         public long IdCanteiro { get; set; }
         public decimal Litros { get; set; }
         public DateTime DataHora { get; set; }
-        public string Origem { get; set; }
+        public string Origem { get; set; } = string.Empty;
     }
 }

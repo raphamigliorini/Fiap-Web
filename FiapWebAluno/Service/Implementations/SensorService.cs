@@ -1,13 +1,8 @@
-﻿using Fiap.Web.Alunos.Data.Contexts;
+﻿using FiapWebAluno.Data.Contexts;
 using FiapWebAluno.Service.Interface;
 using FiapWebAluno.Views.Common;
 using FiapWebAluno.Views.SensorUmidade;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace FiapWebAluno.Service.Implementations
 {
@@ -22,12 +17,16 @@ namespace FiapWebAluno.Service.Implementations
 
         public async Task<PagedResultView<SensorUmidadeListItemView>> ListarAsync(int page, int pageSize)
         {
-            var query = _context.SensoresUmidade.AsQueryable();
+            if (page <= 0) page = 1;
+            if (pageSize <= 0) pageSize = 10;
+
+            var query = _context.SensoresUmidade
+                                .AsNoTracking()
+                                .OrderBy(s => s.IdSensor);
 
             var total = await query.CountAsync();
 
             var items = await query
-                .OrderBy(s => s.IdSensor)
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
                 .Select(s => new SensorUmidadeListItemView
@@ -46,11 +45,6 @@ namespace FiapWebAluno.Service.Implementations
                 PageSize = pageSize,
                 TotalItems = total
             };
-        }
-
-        Task<PagedResultView<SensorUmidadeListItemView>> ISensorService.ListarAsync(int page, int pageSize)
-        {
-            throw new NotImplementedException();
         }
     }
 }

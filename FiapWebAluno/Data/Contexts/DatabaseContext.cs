@@ -1,43 +1,65 @@
-﻿//namespace FiapWebAluno.Data.Contexts
-using Esg.Horta.Entities;
+﻿using Esg.Horta.Entities;
 using FiapWebAluno.Models;
 using Microsoft.EntityFrameworkCore;
-namespace Fiap.Web.Alunos.Data.Contexts
+
+namespace FiapWebAluno.Data.Contexts
 {
+    /// <summary>
+    /// DbContext principal da aplicação da horta ESG.
+    /// Centraliza o mapeamento das entidades para as tabelas Oracle.
+    /// </summary>
     public class DatabaseContext : DbContext
     {
         public DatabaseContext(DbContextOptions<DatabaseContext> options) : base(options)
         {
         }
+
+        // Construtor protegido usado internamente pelo EF (por exemplo, em testes).
         protected DatabaseContext()
         {
         }
 
-        public DbSet<Especie> Especies { get; set; }
-        public DbSet<Canteiro> Canteiros { get; set; }
-        public DbSet<SensorUmidade> SensoresUmidade { get; set; }
-        public DbSet<Irrigacao> Irrigacoes { get; set; }
-        public DbSet<Doacao> Doacoes { get; set; }
-        public DbSet<Colheita> Colheitas { get; set; }
+        // ==========================
+        // DbSets (tabelas)
+        // ==========================
 
+        public DbSet<Especie> Especies { get; set; } = null!;
+        public DbSet<Canteiro> Canteiros { get; set; } = null!;
+        public DbSet<SensorUmidade> SensoresUmidade { get; set; } = null!;
+        public DbSet<Irrigacao> Irrigacoes { get; set; } = null!;
+        public DbSet<Doacao> Doacoes { get; set; } = null!;
+        public DbSet<Colheita> Colheitas { get; set; } = null!;
+
+        /// <summary>
+        /// Configuração de mapeamento das entidades para o Oracle.
+        /// Aqui deixamos explícito o tipo das colunas, tamanhos, PKs e relacionamentos.
+        /// </summary>
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-
+            // ==========================
+            // ESPECIE
+            // ==========================
             modelBuilder.Entity<Especie>(entity =>
             {
                 entity.ToTable("ESPECIE");
+
                 entity.HasKey(e => e.Id);
+
                 entity.Property(e => e.Id)
                       .HasColumnName("ID")
                       .ValueGeneratedNever();
+
+                // Nome pode ser NULL no Oracle, então IsRequired(false) e string?
                 entity.Property(e => e.Nome)
                       .HasColumnName("NOME")
                       .HasColumnType("VARCHAR2(60)")
-                      .HasMaxLength(60);
+                      .HasMaxLength(60)
+                      .IsRequired(false);
             });
 
-            //---------------------
-
+            // ==========================
+            // CANTEIRO
+            // ==========================
             modelBuilder.Entity<Canteiro>(entity =>
             {
                 entity.ToTable("CANTEIRO");
@@ -50,7 +72,9 @@ namespace Fiap.Web.Alunos.Data.Contexts
 
                 entity.Property(c => c.Nome)
                       .HasColumnName("NOME")
-                      .HasColumnType("VARCHAR2(255)");
+                      .HasColumnType("VARCHAR2(255)")
+                      .HasMaxLength(255)
+                      .IsRequired(false); // aceita NULL
 
                 entity.Property(c => c.EspecieId)
                       .HasColumnName("ESPECIE_ID");
@@ -64,13 +88,15 @@ namespace Fiap.Web.Alunos.Data.Contexts
                       .HasColumnType("NUMBER(9,2)");
             });
 
-
-            //---------------------
-
+            // ==========================
+            // SENSOR_UMIDADE
+            // ==========================
             modelBuilder.Entity<SensorUmidade>(entity =>
             {
                 entity.ToTable("TB_SENSOR_UMIDADE");
+
                 entity.HasKey(s => s.IdSensor);
+
                 entity.Property(s => s.IdSensor)
                       .HasColumnName("ID_SENSOR")
                       .ValueGeneratedNever();
@@ -91,8 +117,9 @@ namespace Fiap.Web.Alunos.Data.Contexts
                       .HasForeignKey(s => s.IdCanteiro);
             });
 
-            //---------------------
-
+            // ==========================
+            // IRRIGACAO
+            // ==========================
             modelBuilder.Entity<Irrigacao>(entity =>
             {
                 entity.ToTable("TB_IRRIGACAO");
@@ -129,8 +156,9 @@ namespace Fiap.Web.Alunos.Data.Contexts
                       .HasForeignKey(i => i.IdCanteiro);
             });
 
-            //---------------------
-
+            // ==========================
+            // DOACAO
+            // ==========================
             modelBuilder.Entity<Doacao>(entity =>
             {
                 entity.ToTable("TB_DOACAO");
@@ -162,9 +190,9 @@ namespace Fiap.Web.Alunos.Data.Contexts
                       .HasForeignKey(d => d.IdColheita);
             });
 
-
-            //---------------------
-
+            // ==========================
+            // COLHEITA
+            // ==========================
             modelBuilder.Entity<Colheita>(entity =>
             {
                 entity.ToTable("TB_COLHEITA");
@@ -205,10 +233,7 @@ namespace Fiap.Web.Alunos.Data.Contexts
                       .HasForeignKey(d => d.IdColheita);
             });
 
-
             base.OnModelCreating(modelBuilder);
         }
-
-
     }
 }
